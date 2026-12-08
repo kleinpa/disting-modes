@@ -1,20 +1,5 @@
 {
-	"image": "mcr.microsoft.com/devcontainers/universal:5",
-	"features": {
-		"ghcr.io/devcontainers/features/pnpm:1": {
-			"version": "9"
-		},
-		"ghcr.io/devcontainers/features/python:1": {
-			"version": "3.14"
-		},
-		"ghcr.io/devcontainers/features/apt:1": {
-			"packages": [
-				"poppler-utils",
-				"imagemagick"
-			]
-		}
-	},
-	"postCreateCommand": "pip install pdf2image && pnpm install",
-	"forwardPorts": [],
-	"onCreateCommand": "echo 'Dev container initialized!'",
+  "name": "Node.js",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5-22-bookworm",
+  "postCreateCommand": "pnpm install"
 }

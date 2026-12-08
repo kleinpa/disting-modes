@@ -6,11 +6,11 @@ interface CardProps {
   mode: Mode;
 }
 
-export function Card(props: CardProps): JSX.Element {
+export function Card(props: CardProps): React.JSX.Element {
   return (
     <div className="card">
       <img
-        src={`${process.env.PUBLIC_URL}/images/${props.mode.image}`}
+        src={`/images/${props.mode.image}`}
         alt={props.mode.name}
       />
     </div>
@@ -20,7 +20,7 @@ export function Card(props: CardProps): JSX.Element {
 interface CardGridProps {
   modes: Mode[];
 }
-export function CardGrid(param: CardGridProps): JSX.Element {
+export function CardGrid(param: CardGridProps): React.JSX.Element {
   return (
     <div className="card-grid">
       {param.modes.map((mode) => (

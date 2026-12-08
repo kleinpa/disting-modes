@@ -1,12 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import ReactGA from "react-ga";
+import React, { useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Link,
   Navigate,
   Route,
   Routes,
-  useLocation,
   useNavigate,
   useParams,
 } from "react-router-dom";
@@ -19,21 +17,8 @@ const maxPickModes = 5;
 /* When choosing random modes, avoid these less interesting modes. */
 const boringTags = ["utility", "playback", "scala", "record", "mix"];
 
-function useGoogleAnalytics() {
-  const location = useLocation();
-
-  React.useEffect(() => {
-    ReactGA.initialize(process.env.REACT_APP_GA_TRACKING_ID, {});
-  }, []);
-
-  React.useEffect(() => {
-    ReactGA.pageview(location.pathname + location.search);
-  }, [location]);
-}
-
-export default function App(): JSX.Element {
+export default function App(): React.JSX.Element {
   function SwitchRoutes() {
-    useGoogleAnalytics();
     return (
       <main>
         <Routes>
@@ -61,7 +46,7 @@ function Header() {
   return (
     <header>
       <Link to="/" className="title">
-        {process.env.REACT_APP_NAME}
+        {__APP_NAME__}
       </Link>
       <SearchBox />
       <ul>
